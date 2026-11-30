@@ -1,0 +1,66 @@
+// The twist: the sea itself is a clock. This module turns one 96-second loop into a water height, a
+// named phase, and the seconds left before the sea changes direction.
+
+import { SEA, CYCLE } from './config.js';
+
+const easeInto = (p) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p)));
+
+export class Tide {
+  constructor(time = SEA.rise + SEA.holdHigh + SEA.fall) {
+    this.time = time % CYCLE;
+    this.apply();
+  }
+
+  setTime(seconds) {
+    this.time = ((seconds % CYCLE) + CYCLE) % CYCLE;
+    this.apply();
+    return this;
+  }
+
+  update(dt) {
+    this.time = (this.time + dt) % CYCLE;
+    this.apply();
+  }
+
+  apply() {
+    const t = this.time;
+    const riseEnd = SEA.rise;
+    const highEnd = riseEnd + SEA.holdHigh;
+    const fallEnd = highEnd + SEA.fall;
+    if (t < riseEnd) {
+      this.phase = 'rising';
+      this.level = SEA.low + (SEA.high - SEA.low) * easeInto(t / SEA.rise);
+      this.secondsToChange = SEA.rise - t;
+    } else if (t < highEnd) {
+      this.phase = 'high';
+      this.level = SEA.high;
+      this.secondsToChange = highEnd - t;
+    } else if (t < fallEnd) {
+      this.phase = 'falling';
+      this.level = SEA.high - (SEA.high - SEA.low) * easeInto((t - highEnd) / SEA.fall);
+      this.secondsToChange = fallEnd - t;
+    } else {
+      this.phase = 'low';
+      this.level = SEA.low;
+      this.secondsToChange = CYCLE - t;
+    }
+    this.fill = (this.level - SEA.low) / (SEA.high - SEA.low);
+    this.incoming = this.phase === 'rising';
+    this.outgoing = this.phase === 'falling';
+    this.low = this.level <= SEA.low + 0.4;
+    this.high = this.level >= SEA.high - 0.4;
+  }
+
+  /** The HUD's two words and their English gloss. */
+  label() {
+    if (this.phase === 'rising') return { word: 'PASANG', gloss: 'HIGH TIDE COMING', arrow: '↑' };
+    if (this.phase === 'falling') return { word: 'SURUT', gloss: 'LOW TIDE COMING', arrow: '↓' };
+    if (this.phase === 'high') return { word: 'PASANG', gloss: 'HIGH TIDE', arrow: '●' };
+    return { word: 'SURUT', gloss: 'LOW TIDE', arrow: '●' };
+  }
+
+  /** Whether a block at this height is under the sea and cannot be worked from the air. */
+  covers(y) {
+    return y + 0.08 < this.level;
+  }
+}

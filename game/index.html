@@ -1,16 +1,75 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pocket Quarry</title>
-<style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #11141b; }
-  #game { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; touch-action: none; }
-</style>
+<title>TIDEFALL — mine the seabed, outbuild the sea</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="data:,">
 </head>
 <body>
-<canvas id="game" aria-label="Pocket Quarry: dig through the block ground, place blocks and bring up six gems"></canvas>
+<canvas id="view" aria-label="TIDEFALL: a voxel island where the sea falls and rises every 96 seconds"></canvas>
+<div id="tint"></div>
+
+<div id="ui">
+  <header id="hud" class="hidden">
+    <section class="panel stats" aria-label="Status">
+      <div class="stat"><span class="k">MUTIARA</span><span class="v" id="pearls">0/8</span></div>
+      <div class="stat"><span class="k">SKOR</span><span class="v" id="score">0</span></div>
+      <div class="stat"><span class="k">WAKTU</span><span class="v" id="clock">0:00</span></div>
+      <div class="stat"><span class="k">MERCUSUAR</span><span class="v small" id="tower">0/10</span></div>
+      <div class="hearts" id="hearts" aria-label="Hati"></div>
+    </section>
+
+    <section class="panel tide" aria-label="Pasang surut">
+      <div class="tide-top"><span id="tide-state">SURUT</span><span id="tide-arrow">↓</span></div>
+      <div class="tide-sub" id="tide-sub">LOW TIDE</div>
+      <div class="gauge"><div class="gauge-fill" id="tide-fill"></div><div class="gauge-lines"><i></i><i></i><i></i></div></div>
+      <div class="tide-meta"><span id="tide-level">4.6 m</span><span id="tide-timer">42s</span></div>
+    </section>
+
+    <div id="crosshair"></div>
+    <div id="prompt" class="hidden"></div>
+    <div id="message"><strong id="message-main"></strong><span id="message-sub"></span></div>
+    <div id="breath" class="hidden"><div id="breath-fill"></div></div>
+    <div id="hotbar" aria-label="Block"></div>
+    <div id="keys-hint">WASD jalan &middot; Space lompat &middot; Klik kiri tambang, klik kanan pasang &middot; 1&ndash;6 block &middot; E nyalakan &middot; M bisu &middot; R ulang</div>
+  </header>
+
+  <section id="title-screen" class="screen">
+    <div class="title-card">
+      <div class="kicker">A VOXEL ISLAND &middot; MADE FOR MAKE.FUN</div>
+      <h1>TIDE<span>FALL</span></h1>
+      <p class="tagline">Mine the seabed at low tide. Build above the rising sea.</p>
+      <p class="blurb">Every 96 seconds the ocean breathes: the water drops six blocks, then floods back over the beach.<br>
+      Dig eight pearls from the exposed seabed, then raise a lighthouse ten blocks clear of the highest tide and light it.</p>
+      <div class="controls">
+        <span><b>WASD</b> walk</span><span><b>Space</b> jump</span><span><b>Mouse</b> look</span>
+        <span><b>LMB</b> mine</span><span><b>RMB</b> build</span><span><b>1&ndash;6</b> blocks</span>
+        <span><b>E</b> light beacon</span><span><b>M</b> mute</span><span><b>R</b> restart</span>
+      </div>
+      <button id="start-btn">MULAI</button>
+      <div class="best">BEST SCORE <span id="best-score">0</span></div>
+    </div>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <div class="title-card">
+      <div class="kicker" id="end-kicker">TIDEFALL</div>
+      <h2 id="end-headline">MERCUSUAR MENYALA!</h2>
+      <p class="blurb" id="end-blurb"></p>
+      <div class="end-stats">
+        <div><span>SKOR</span><b id="end-score">0</b></div>
+        <div><span>WAKTU</span><b id="end-time">0:00</b></div>
+        <div><span>MUTIARA</span><b id="end-pearls">0/8</b></div>
+      </div>
+      <button id="again-btn">MAIN LAGI</button>
+      <div class="best">tekan <b>R</b> untuk mengulang</div>
+    </div>
+  </section>
+</div>
+
+<script src="./vendor/three.min.js"></script>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>

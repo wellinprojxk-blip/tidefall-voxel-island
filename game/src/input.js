@@ -1,62 +1,85 @@
-// Keyboard and mouse. Held keys walk and jump; the mouse aims at a cell; left click digs and right
-// click places; 1 to 3 pick the block. One-shot presses (start, pause, restart) are queued as bit
-// flags and taken once by the loop.
+// Keyboard and mouse, gathered once per frame: held keys, keys pressed since last frame, pointer-lock
+// mouse movement, and clicks that turned into mine/build actions.
 
-export const ACTION_CONFIRM = 1;
-export const ACTION_PAUSE = 2;
+export class Input {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.keys = new Set();
+    this.pressed = new Set();
+    this.clicks = [];
+    this.dx = 0;
+    this.dy = 0;
+    this.locked = false;
+    this.enabled = false;
 
-export function createInput(canvas, view) {
-  const held = new Set();
-  const mouse = { x: view.width / 2, y: view.height / 2, dig: false, place: false };
-  let actions = 0;
-  let slot = -1;
+    window.addEventListener('keydown', (event) => {
+      if (event.code === 'Space' || event.code.startsWith('Arrow')) event.preventDefault();
+      if (event.repeat) return;
+      this.keys.add(event.code);
+      this.pressed.add(event.code);
+    });
+    window.addEventListener('keyup', (event) => {
+      this.keys.delete(event.code);
+    });
+    window.addEventListener('blur', () => this.keys.clear());
 
-  window.addEventListener('keydown', (event) => {
-    if (['Space', 'Enter'].includes(event.code) && !event.repeat) actions |= ACTION_CONFIRM;
-    if (['KeyP', 'Escape'].includes(event.code) && !event.repeat) actions |= ACTION_PAUSE;
-    if (/^Digit[1-3]$/.test(event.code)) slot = Number(event.code.slice(5)) - 1;
-    held.add(event.code);
-    if (event.code.startsWith('Arrow') || event.code === 'Space') event.preventDefault();
-  });
-  window.addEventListener('keyup', (event) => held.delete(event.code));
-  window.addEventListener('blur', () => held.clear());
-  canvas.addEventListener('contextmenu', (event) => event.preventDefault());
-  canvas.addEventListener('pointermove', (event) => {
-    const box = canvas.getBoundingClientRect();
-    mouse.x = ((event.clientX - box.left) / box.width) * view.width;
-    mouse.y = ((event.clientY - box.top) / box.height) * view.height;
-  });
-  canvas.addEventListener('pointerdown', (event) => {
-    if (event.button === 0) mouse.dig = true;
-    if (event.button === 2) mouse.place = true;
-    actions |= ACTION_CONFIRM;
-  });
+    canvas.addEventListener('mousedown', (event) => {
+      if (!this.enabled) return;
+      if (!this.locked) {
+        this.requestLock();
+        return;
+      }
+      this.clicks.push(event.button === 2 ? 'place' : 'mine');
+    });
+    canvas.addEventListener('contextmenu', (event) => event.preventDefault());
 
-  return {
-    mouse,
-    move() {
-      const left = held.has('KeyA') || held.has('ArrowLeft');
-      const right = held.has('KeyD') || held.has('ArrowRight');
-      return (right ? 1 : 0) - (left ? 1 : 0);
-    },
-    jump() {
-      return held.has('KeyW') || held.has('ArrowUp') || held.has('Space');
-    },
-    takeSlot() {
-      const taken = slot;
-      slot = -1;
-      return taken;
-    },
-    takeClicks() {
-      const clicks = { dig: mouse.dig, place: mouse.place };
-      mouse.dig = false;
-      mouse.place = false;
-      return clicks;
-    },
-    takeActions() {
-      const taken = actions;
-      actions = 0;
-      return taken;
-    },
-  };
+    document.addEventListener('mousemove', (event) => {
+      if (!this.locked) return;
+      this.dx += event.movementX || 0;
+      this.dy += event.movementY || 0;
+    });
+
+    document.addEventListener('pointerlockchange', () => {
+      this.locked = document.pointerLockElement === this.canvas;
+    });
+  }
+
+  requestLock() {
+    if (document.pointerLockElement !== this.canvas) this.canvas.requestPointerLock();
+  }
+
+  releaseLock() {
+    if (document.pointerLockElement === this.canvas) document.exitPointerLock();
+  }
+
+  down(code) {
+    return this.keys.has(code);
+  }
+
+  takePressed() {
+    const out = this.pressed;
+    this.pressed = new Set();
+    return out;
+  }
+
+  takeMouse() {
+    const out = { dx: this.dx, dy: this.dy };
+    this.dx = 0;
+    this.dy = 0;
+    return out;
+  }
+
+  takeClicks() {
+    const out = this.clicks;
+    this.clicks = [];
+    return out;
+  }
+
+  reset() {
+    this.keys.clear();
+    this.pressed.clear();
+    this.clicks = [];
+    this.dx = 0;
+    this.dy = 0;
+  }
 }
