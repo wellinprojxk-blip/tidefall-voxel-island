@@ -97,7 +97,7 @@ function beginRun(withLock = true) {
   input.enabled = true;
   input.reset();
   if (withLock) input.requestLock();
-  ui.showMessage('AIR SURUT', 'The seabed is open — dig the pearls before the sea returns.', 4.2);
+  ui.showMessage('LOW TIDE', 'The seabed is open — dig the pearls before the sea returns.', 4.2);
 }
 
 function endRun(won, reason) {
@@ -121,7 +121,7 @@ function damage(reason, backToShore) {
     endRun(false, reason);
     return;
   }
-  ui.showMessage(reason, backToShore ? 'Satu hati hilang — kembali ke daratan tinggi.' : 'Satu hati hilang.', 3);
+  ui.showMessage(reason, backToShore ? 'One heart lost — back to high ground.' : 'One heart lost.', 3);
   if (backToShore) player.respawn(world);
 }
 
@@ -158,10 +158,10 @@ function handleMine() {
   if (!result.ok) {
     if (result.reason === 'water') {
       audio.deny();
-      ui.showMessage('DI BAWAH AIR', 'That block is under the sea — wait for low tide.', 2.6);
+      ui.showMessage('UNDERWATER', 'That block is under the sea — wait for low tide.', 2.6);
     } else if (result.reason === 'hard') {
       audio.deny();
-      ui.showMessage('TIDAK BISA DITAMBANG', 'This seabed floor stays put.', 2);
+      ui.showMessage('CANNOT MINE', 'This seabed floor stays put.', 2);
     }
     return;
   }
@@ -171,9 +171,9 @@ function handleMine() {
     state.pearls += 1;
     audio.pearl();
     if (state.pearls >= GOAL.pearls) {
-      ui.showMessage('8 MUTIARA!', 'Now raise a lighthouse ten blocks above the high-tide line and light it with E.', 5);
+      ui.showMessage('8 PEARLS!', 'Now raise a lighthouse ten blocks above the high-tide line and light it with E.', 5);
     } else {
-      ui.showMessage('MUTIARA +100', `${state.pearls}/${GOAL.pearls} pearls — keep digging.`, 2.2);
+      ui.showMessage('PEARL +100', `${state.pearls}/${GOAL.pearls} pearls — keep digging.`, 2.2);
     }
   }
   const drop = DROP[result.block];
@@ -188,7 +188,7 @@ function handlePlace() {
   if (!result.ok) {
     if (result.reason === 'empty') {
       audio.deny();
-      ui.showMessage('BLOCK HABIS', 'Mine more of that block, or pick another slot with 1–6.', 2.4);
+      ui.showMessage('OUT OF BLOCKS', 'Mine more of that block, or pick another slot with 1–6.', 2.4);
     }
     return;
   }
@@ -200,15 +200,15 @@ function handlePlace() {
 
 function handleIgnite() {
   if (!state.tower.ready) {
-    ui.showMessage('MERCUSUAR BELUM SIAP', `Ten blocks of your own, above y=${GOAL.towerTop}.`, 2.6);
+    ui.showMessage('LIGHTHOUSE NOT READY', `Ten blocks of your own, above y=${GOAL.towerTop}.`, 2.6);
     return;
   }
   if (state.pearls < GOAL.pearls) {
-    ui.showMessage(`MUTIARA ${state.pearls}/${GOAL.pearls}`, 'Eight pearls before the beacon can burn.', 2.4);
+    ui.showMessage(`PEARLS ${state.pearls}/${GOAL.pearls}`, 'Eight pearls before the beacon can burn.', 2.4);
     return;
   }
   if (distanceToTowerTop() > 7) {
-    ui.showMessage('TERLALU JAUH', 'Climb to the top of your lighthouse and press E there.', 2.6);
+    ui.showMessage('TOO FAR', 'Climb to the top of your lighthouse and press E there.', 2.6);
     return;
   }
   const { x, z, top } = state.towerAt;
@@ -220,14 +220,14 @@ function handleIgnite() {
 function onTideTurn(previous, now) {
   if (now === 'rising' && previous !== 'rising') {
     audio.tide(true);
-    ui.showMessage('AIR PASANG', 'The sea is climbing — get above the high-tide line.', 4);
+    ui.showMessage('HIGH TIDE', 'The sea is climbing — get above the high-tide line.', 4);
   } else if (now === 'falling' && previous !== 'falling') {
     audio.tide(false);
-    ui.showMessage('AIR SURUT', 'The seabed is opening again — go and dig.', 4);
+    ui.showMessage('LOW TIDE', 'The seabed is opening again — go and dig.', 4);
   } else if (now === 'low' && previous !== 'low') {
     state.cycles += 1;
     state.score += SCORE.cycle;
-    ui.showMessage('SATU SIKLUS PENUH', '+50 for riding out the whole tide.', 2.4);
+    ui.showMessage('FULL CYCLE', '+50 for riding out the whole tide.', 2.4);
   }
 }
 
@@ -251,7 +251,7 @@ function updatePlaying(dt) {
   }
   if (presses.has('KeyM')) {
     const muted = audio.toggleMute();
-    ui.showMessage(muted ? 'SUARA MATI' : 'SUARA NYALA', '', 1.4);
+    ui.showMessage(muted ? 'SOUND OFF' : 'SOUND ON', '', 1.4);
   }
   if (presses.has('KeyR')) {
     beginRun(true);
@@ -267,22 +267,22 @@ function updatePlaying(dt) {
   }
 
   if (player.drowned) {
-    damage('KAMU TENGGELAM', true);
+    damage('YOU DROWNED', true);
     player.drowned = false;
   }
   if (player.fell > 0) {
-    damage('KAMU TERJATUH', false);
+    damage('YOU FELL', false);
     player.fell = 0;
   }
 
   // The prompt explains the one interaction that is not a click.
   state.prompt = '';
   if (state.tower.ready) {
-    if (state.pearls < GOAL.pearls) state.prompt = `MUTIARA ${state.pearls}/${GOAL.pearls} — kumpulkan dulu`;
-    else if (distanceToTowerTop() < 7) state.prompt = 'E — NYALAKAN MERCUSUAR';
-    else state.prompt = 'MERCUSUAR SIAP — naik ke puncaknya';
+    if (state.pearls < GOAL.pearls) state.prompt = `PEARLS ${state.pearls}/${GOAL.pearls} — collect them all first`;
+    else if (distanceToTowerTop() < 7) state.prompt = 'E — LIGHT THE LIGHTHOUSE';
+    else state.prompt = 'LIGHTHOUSE READY — climb to the top';
   } else if (state.pearls >= GOAL.pearls) {
-    state.prompt = `BANGUN 10 BLOCK KE ATAS GARIS PASANG (y ≥ ${GOAL.towerTop})`;
+    state.prompt = `BUILD 10 BLOCKS ABOVE THE HIGH-TIDE LINE (y ≥ ${GOAL.towerTop})`;
   }
 
   player.applyCamera(renderer.camera);
@@ -375,7 +375,7 @@ function stageShot(name) {
     state.score = 684;
     state.time = 71;
     state.hearts = 3;
-    ui.showMessage('AIR SURUT', 'The seabed is exposed — mine the pearls now.', 14);
+    ui.showMessage('LOW TIDE', 'The seabed is exposed — mine the pearls now.', 14);
     // A few single coral heads and shells around the pearls, so the exposed seabed reads as a reef
     // worth exploring without filling the frame.
     for (const [ox, oz] of [[-3, 2], [3, 1], [5, -2]]) {
@@ -402,7 +402,7 @@ function stageShot(name) {
     state.pearls = 8;
     state.score = name === 'win' ? 1832 : 1466;
     state.time = name === 'win' ? 68 : 54;
-    ui.showMessage('AIR PASANG', 'The sea is at its highest — the beacon stands clear above it.', 14);
+    ui.showMessage('HIGH TIDE', 'The sea is at its highest — the beacon stands clear above it.', 14);
     // From out on the high water, looking back at the drowned beach and the tower on the hill.
     player.pos = { x: 44 + 0.5, y: 12, z: 38 + 0.5 };
     player.vel = { x: 0, y: 0, z: 0 };

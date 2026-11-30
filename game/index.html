@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,15 +14,15 @@
 <div id="ui">
   <header id="hud" class="hidden">
     <section class="panel stats" aria-label="Status">
-      <div class="stat"><span class="k">MUTIARA</span><span class="v" id="pearls">0/8</span></div>
-      <div class="stat"><span class="k">SKOR</span><span class="v" id="score">0</span></div>
-      <div class="stat"><span class="k">WAKTU</span><span class="v" id="clock">0:00</span></div>
-      <div class="stat"><span class="k">MERCUSUAR</span><span class="v small" id="tower">0/10</span></div>
-      <div class="hearts" id="hearts" aria-label="Hati"></div>
+      <div class="stat"><span class="k">PEARLS</span><span class="v" id="pearls">0/8</span></div>
+      <div class="stat"><span class="k">SCORE</span><span class="v" id="score">0</span></div>
+      <div class="stat"><span class="k">TIME</span><span class="v" id="clock">0:00</span></div>
+      <div class="stat"><span class="k">LIGHTHOUSE</span><span class="v small" id="tower">0/10</span></div>
+      <div class="hearts" id="hearts" aria-label="Hearts"></div>
     </section>
 
-    <section class="panel tide" aria-label="Pasang surut">
-      <div class="tide-top"><span id="tide-state">SURUT</span><span id="tide-arrow">↓</span></div>
+    <section class="panel tide" aria-label="Tide">
+      <div class="tide-top"><span id="tide-state">LOW TIDE</span><span id="tide-arrow">↓</span></div>
       <div class="tide-sub" id="tide-sub">LOW TIDE</div>
       <div class="gauge"><div class="gauge-fill" id="tide-fill"></div><div class="gauge-lines"><i></i><i></i><i></i></div></div>
       <div class="tide-meta"><span id="tide-level">4.6 m</span><span id="tide-timer">42s</span></div>
@@ -33,7 +33,7 @@
     <div id="message"><strong id="message-main"></strong><span id="message-sub"></span></div>
     <div id="breath" class="hidden"><div id="breath-fill"></div></div>
     <div id="hotbar" aria-label="Block"></div>
-    <div id="keys-hint">WASD jalan &middot; Space lompat &middot; Klik kiri tambang, klik kanan pasang &middot; 1&ndash;6 block &middot; E nyalakan &middot; M bisu &middot; R ulang</div>
+    <div id="keys-hint">WASD move &middot; Space jump &middot; Left click mine, right click place &middot; 1&ndash;6 block &middot; E light &middot; M mute &middot; R restart</div>
   </header>
 
   <section id="title-screen" class="screen">
@@ -48,7 +48,7 @@
         <span><b>LMB</b> mine</span><span><b>RMB</b> build</span><span><b>1&ndash;6</b> blocks</span>
         <span><b>E</b> light beacon</span><span><b>M</b> mute</span><span><b>R</b> restart</span>
       </div>
-      <button id="start-btn">MULAI</button>
+      <button id="start-btn">START</button>
       <div class="best">BEST SCORE <span id="best-score">0</span></div>
     </div>
   </section>
@@ -56,15 +56,15 @@
   <section id="end-screen" class="screen hidden">
     <div class="title-card">
       <div class="kicker" id="end-kicker">TIDEFALL</div>
-      <h2 id="end-headline">MERCUSUAR MENYALA!</h2>
+      <h2 id="end-headline">THE LIGHTHOUSE IS LIT!</h2>
       <p class="blurb" id="end-blurb"></p>
       <div class="end-stats">
-        <div><span>SKOR</span><b id="end-score">0</b></div>
-        <div><span>WAKTU</span><b id="end-time">0:00</b></div>
-        <div><span>MUTIARA</span><b id="end-pearls">0/8</b></div>
+        <div><span>SCORE</span><b id="end-score">0</b></div>
+        <div><span>TIME</span><b id="end-time">0:00</b></div>
+        <div><span>PEARLS</span><b id="end-pearls">0/8</b></div>
       </div>
-      <button id="again-btn">MAIN LAGI</button>
-      <div class="best">tekan <b>R</b> untuk mengulang</div>
+      <button id="again-btn">PLAY AGAIN</button>
+      <div class="best">press <b>R</b> to restart</div>
     </div>
   </section>
 </div>

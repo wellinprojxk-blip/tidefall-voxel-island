@@ -82,8 +82,8 @@ export class UI {
 
   showEnd({ won, reason, score, time, pearls, best }) {
     this.el.end.classList.toggle('lost', !won);
-    this.el.endKicker.textContent = won ? 'TIDEFALL · MERCUSUAR' : 'TIDEFALL · GAME OVER';
-    this.el.endHeadline.textContent = won ? 'MERCUSUAR MENYALA!' : reason || 'KAMU TENGGELAM';
+    this.el.endKicker.textContent = won ? 'TIDEFALL · LIGHTHOUSE' : 'TIDEFALL · GAME OVER';
+    this.el.endHeadline.textContent = won ? 'THE LIGHTHOUSE IS LIT!' : reason || 'YOU DROWNED';
     this.el.endBlurb.textContent = won
       ? 'The light stands ten blocks above the highest tide. The sea can come back now — it cannot reach you.'
       : 'The tide took the last of your three hearts. The seabed is still full of pearls; go back out at low water.';
@@ -117,7 +117,7 @@ export class UI {
 
     const tower = state.tower;
     const shown = Math.min(GOAL.towerBlocks, tower.length);
-    this.el.tower.textContent = tower.ready ? 'SIAP!' : `${shown}/${GOAL.towerBlocks}`;
+    this.el.tower.textContent = tower.ready ? 'READY!' : `${shown}/${GOAL.towerBlocks}`;
     this.el.tower.style.color = tower.ready ? 'var(--sand)' : 'var(--teal)';
 
     this.el.hearts.innerHTML = [0, 1, 2].map((i) => `<i class="${i < state.hearts ? '' : 'off'}">♥</i>`).join('');

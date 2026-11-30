@@ -55,19 +55,19 @@ const def = (name, color, options = {}) => ({
 // pink, pale lagoon glass. No texture files, no borrowed art.
 export const BLOCKS = {
   [B.AIR]: def('air', 0x000000, { solid: false, opaque: false, breakable: false }),
-  [B.SAND]: def('PASIR', 0xe8d09a),
-  [B.WET_SAND]: def('PASIR BASAH', 0xb0925f),
-  [B.STONE]: def('BATU', 0x7d8b93),
-  [B.WOOD]: def('KAYU', 0xb47b46),
-  [B.LEAF]: def('DAUN', 0x53a06a),
-  [B.CORAL]: def('KARANG', 0xe6707f),
-  [B.GLASS]: def('KACA', 0xbfe9ef, { solid: true, opaque: false, translucent: true }),
-  [B.SEAGRASS]: def('RUMPUT LAUT', 0x2f8a70, { solid: false, opaque: false, breakable: false }),
-  [B.PALM_LOG]: def('BATANG PALM', 0x8f6a45),
-  [B.PALM_LEAF]: def('DAUN PALM', 0x3e8a57),
-  [B.SHELL]: def('KERANG', 0xf3dde2),
-  [B.PEARL]: def('MUTIARA', 0xf8fbff),
-  [B.BEDROCK]: def('DASAR', 0x3f464e, { breakable: false }),
+  [B.SAND]: def('SAND', 0xe8d09a),
+  [B.WET_SAND]: def('WET SAND', 0xb0925f),
+  [B.STONE]: def('STONE', 0x7d8b93),
+  [B.WOOD]: def('WOOD', 0xb47b46),
+  [B.LEAF]: def('LEAF', 0x53a06a),
+  [B.CORAL]: def('CORAL', 0xe6707f),
+  [B.GLASS]: def('GLASS', 0xbfe9ef, { solid: true, opaque: false, translucent: true }),
+  [B.SEAGRASS]: def('SEAGRASS', 0x2f8a70, { solid: false, opaque: false, breakable: false }),
+  [B.PALM_LOG]: def('PALM LOG', 0x8f6a45),
+  [B.PALM_LEAF]: def('PALM LEAF', 0x3e8a57),
+  [B.SHELL]: def('SHELL', 0xf3dde2),
+  [B.PEARL]: def('PEARL', 0xf8fbff),
+  [B.BEDROCK]: def('BEDROCK', 0x3f464e, { breakable: false }),
 };
 
 export const HOTBAR = [B.SAND, B.STONE, B.WOOD, B.LEAF, B.CORAL, B.GLASS];

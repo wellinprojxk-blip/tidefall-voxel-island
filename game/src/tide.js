@@ -53,10 +53,10 @@ export class Tide {
 
   /** The HUD's two words and their English gloss. */
   label() {
-    if (this.phase === 'rising') return { word: 'PASANG', gloss: 'HIGH TIDE COMING', arrow: '↑' };
-    if (this.phase === 'falling') return { word: 'SURUT', gloss: 'LOW TIDE COMING', arrow: '↓' };
-    if (this.phase === 'high') return { word: 'PASANG', gloss: 'HIGH TIDE', arrow: '●' };
-    return { word: 'SURUT', gloss: 'LOW TIDE', arrow: '●' };
+    if (this.phase === 'rising') return { word: 'HIGH TIDE', gloss: 'THE SEA IS COMING IN', arrow: '↑' };
+    if (this.phase === 'falling') return { word: 'LOW TIDE', gloss: 'THE SEA IS GOING OUT', arrow: '↓' };
+    if (this.phase === 'high') return { word: 'HIGH TIDE', gloss: 'THE SEA AT ITS HIGHEST', arrow: '●' };
+    return { word: 'LOW TIDE', gloss: 'THE SEABED IS OPEN', arrow: '●' };
   }
 
   /** Whether a block at this height is under the sea and cannot be worked from the air. */
