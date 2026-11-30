@@ -378,24 +378,44 @@ function stageShot(name) {
     ui.showMessage('LOW TIDE', 'The seabed is exposed — mine the pearls now.', 14);
     // A few single coral heads and shells around the pearls, so the exposed seabed reads as a reef
     // worth exploring without filling the frame.
-    for (const [ox, oz] of [[-3, 2], [3, 1], [5, -2]]) {
+    for (const [ox, oz] of [[-3, 2], [3, 1], [5, -2], [-5, -3], [6, 3], [-4, 5], [2, -4]]) {
       const gx = spot.x + ox;
       const gz = spot.z + oz;
       const gy = surfaceAt(gx, gz);
       if (gy > 9 || world.get(gx, gy + 1, gz) !== B.AIR) continue;
       world.set(gx, gy + 1, gz, B.CORAL, false);
+      if (gy + 2 < WORLD.y && world.get(gx, gy + 2, gz) === B.AIR) world.set(gx, gy + 2, gz, B.CORAL, false);
     }
-    for (const [ox, oz] of [[-1, 2], [2, 2], [4, 1]]) {
+    for (const [ox, oz] of [[-1, 2], [2, 2], [4, 1], [-3, -2], [5, 4], [0, 4], [-4, 3], [3, -1]]) {
       const gx = spot.x + ox;
       const gz = spot.z + oz;
       const gy = surfaceAt(gx, gz);
       if (world.get(gx, gy + 1, gz) === B.AIR) world.set(gx, gy + 1, gz, B.SHELL, false);
     }
+    // Starfish and one more coral cluster in the foreground, so the low-tide ring is never bare.
+    for (const [ox, oz] of [[-2, 5], [3, 4], [-4, 0], [1, -2], [5, 1], [-1, -4], [4, 5], [-3, 6], [2, 6], [6, 2]]) {
+      const gx = spot.x + ox;
+      const gz = spot.z + oz;
+      const gy = surfaceAt(gx, gz);
+      if (gy > 10 || world.get(gx, gy + 1, gz) !== B.AIR) continue;
+      world.set(gx, gy + 1, gz, B.STARFISH, false);
+    }
+    // Seagrass tufts across the drained ring in front of the camera, so the cover frame reads as a
+    // living reef rather than bare sand.
+    for (const [ox, oz] of [[-4, -1], [-2, 3], [0, 1], [2, -3], [4, 2], [-3, 4], [5, 3], [1, 4], [-5, 0], [3, -4], [-1, -3], [6, 0]]) {
+      const gx = spot.x + ox;
+      const gz = spot.z + oz;
+      const gy = surfaceAt(gx, gz);
+      if (gy > 8 || world.get(gx, gy + 1, gz) !== B.AIR) continue;
+      world.set(gx, gy + 1, gz, B.SEAGRASS, false);
+      if (world.get(gx, gy + 2, gz) === B.AIR) world.set(gx, gy + 2, gz, B.SEAGRASS, false);
+    }
     renderer.buildAll();
     renderer.setWater(tide.level);
-    // High above the drained ring: the wet seabed, its pearls and coral heads, and the sea beyond.
-    renderer.camera.position.set(44, 20, 38);
-    renderer.camera.lookAt(23.5, 14, 23.5);
+    // Out over the low water looking back across the drained ring: the reef's coral, seagrass and
+    // shells fill the foreground, the island and palms sit behind them, and the sea shows beyond.
+    renderer.camera.position.set(56, 26, 54);
+    renderer.camera.lookAt(28, 12, 23);
   } else if (name === 'high' || name === 'win') {
     tide.setTime(SEA.rise + 2);
     const top = buildLighthouse(23, 23);
@@ -408,15 +428,15 @@ function stageShot(name) {
     player.vel = { x: 0, y: 0, z: 0 };
     renderer.buildAll();
     renderer.setWater(tide.level);
-    renderer.camera.position.set(44, 20, 38);
-    renderer.camera.lookAt(23.5, 18, 23.5);
+    renderer.camera.position.set(64, 36, 62);
+    renderer.camera.lookAt(24, 13, 22);
     if (name === 'win') {
       state.mode = 'won';
       renderer.setBeam(23, top, 23);
       ui.showEnd({ won: true, score: state.score, time: state.time, pearls: 8, best: state.best });
       // Keep the lit lighthouse and its beam beside the end card, not behind it.
-      renderer.camera.position.set(12, 19, 48);
-      renderer.camera.lookAt(8, 17, 24);
+      renderer.camera.position.set(40, 28, 52);
+      renderer.camera.lookAt(6, 18, 24);
     }
   }
 }

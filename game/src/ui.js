@@ -17,6 +17,12 @@ export class UI {
       score: $('score'),
       clock: $('clock'),
       tower: $('tower'),
+      altitude: $('altitude'),
+      nextLabel: $('next-label'),
+      nextFill: $('next-fill'),
+      nextIn: $('next-in'),
+      beaconCount: $('beacon-count'),
+      beaconPips: $('beacon-pips'),
       hearts: $('hearts'),
       tidePanel: document.querySelector('.tide'),
       tideState: $('tide-state'),
@@ -46,8 +52,10 @@ export class UI {
       keysHint: $('keys-hint'),
     };
     this.slots = [];
+    this.pips = [];
     this.messageTimer = 0;
     this.buildHotbar();
+    this.buildPips();
     $('start-btn').addEventListener('click', onStart);
     $('again-btn').addEventListener('click', onAgain);
   }
@@ -67,6 +75,16 @@ export class UI {
     });
   }
 
+  buildPips() {
+    this.el.beaconPips.innerHTML = '';
+    for (let i = 0; i < GOAL.towerBlocks; i++) {
+      const pip = document.createElement('i');
+      pip.className = 'pip';
+      this.el.beaconPips.appendChild(pip);
+      this.pips.push(pip);
+    }
+  }
+
   showTitle(best) {
     this.el.title.classList.remove('hidden');
     this.el.end.classList.add('hidden');
@@ -81,7 +99,9 @@ export class UI {
   }
 
   showEnd({ won, reason, score, time, pearls, best }) {
+    this.el.message.classList.remove('show');
     this.el.end.classList.toggle('lost', !won);
+    this.el.end.classList.toggle('won', won);
     this.el.endKicker.textContent = won ? 'TIDEFALL · LIGHTHOUSE' : 'TIDEFALL · GAME OVER';
     this.el.endHeadline.textContent = won ? 'THE LIGHTHOUSE IS LIT!' : reason || 'YOU DROWNED';
     this.el.endBlurb.textContent = won
@@ -119,6 +139,19 @@ export class UI {
     const shown = Math.min(GOAL.towerBlocks, tower.length);
     this.el.tower.textContent = tower.ready ? 'READY!' : `${shown}/${GOAL.towerBlocks}`;
     this.el.tower.style.color = tower.ready ? 'var(--sand)' : 'var(--teal)';
+
+    const above = player.pos.y - tide.level;
+    this.el.altitude.textContent = `${above >= 0 ? '+' : ''}${above.toFixed(1)} m`;
+    this.el.altitude.style.color = above >= 0 ? 'var(--teal)' : 'var(--coral)';
+
+    const nextHigh = tide.phase === 'rising' || tide.phase === 'low';
+    this.el.nextLabel.textContent = nextHigh ? 'NEXT HIGH TIDE' : 'NEXT LOW TIDE';
+    const left = Math.max(0, Math.min(1, tide.secondsToChange / Math.max(1, tide.duration)));
+    this.el.nextFill.style.width = `${Math.round(left * 100)}%`;
+    this.el.nextIn.textContent = `${Math.ceil(tide.secondsToChange)}s`;
+
+    this.el.beaconCount.textContent = `${shown}/${GOAL.towerBlocks}`;
+    this.pips.forEach((pip, i) => pip.classList.toggle('on', i < shown));
 
     this.el.hearts.innerHTML = [0, 1, 2].map((i) => `<i class="${i < state.hearts ? '' : 'off'}">♥</i>`).join('');
 

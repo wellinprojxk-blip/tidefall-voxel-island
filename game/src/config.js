@@ -40,6 +40,13 @@ export const B = {
   SHELL: 11,
   PEARL: 12,
   BEDROCK: 13,
+  STARFISH: 14,
+  TOWER_WHITE: 15,
+  TOWER_RED: 16,
+  BEACON: 17,
+  GRASS: 18,
+  FLOWER: 19,
+  TURF: 20,
 };
 
 const def = (name, color, options = {}) => ({
@@ -68,6 +75,13 @@ export const BLOCKS = {
   [B.SHELL]: def('SHELL', 0xf3dde2),
   [B.PEARL]: def('PEARL', 0xf8fbff),
   [B.BEDROCK]: def('BEDROCK', 0x3f464e, { breakable: false }),
+  [B.STARFISH]: def('STARFISH', 0xff9a5a),
+  [B.TOWER_WHITE]: def('TOWER WHITE', 0xf3ead2, { breakable: false }),
+  [B.TOWER_RED]: def('TOWER RED', 0xd9564f, { breakable: false }),
+  [B.BEACON]: def('BEACON', 0xffe27a, { breakable: false }),
+  [B.GRASS]: def('GRASS', 0x6fbf63, { solid: false, opaque: false, breakable: false }),
+  [B.FLOWER]: def('FLOWER', 0xffc857, { solid: false, opaque: false, breakable: false }),
+  [B.TURF]: def('TURF', 0x6fae5a),
 };
 
 export const HOTBAR = [B.SAND, B.STONE, B.WOOD, B.LEAF, B.CORAL, B.GLASS];

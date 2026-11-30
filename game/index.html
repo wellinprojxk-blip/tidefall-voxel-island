@@ -18,6 +18,7 @@
       <div class="stat"><span class="k">SCORE</span><span class="v" id="score">0</span></div>
       <div class="stat"><span class="k">TIME</span><span class="v" id="clock">0:00</span></div>
       <div class="stat"><span class="k">LIGHTHOUSE</span><span class="v small" id="tower">0/10</span></div>
+      <div class="stat"><span class="k">ALTITUDE</span><span class="v small" id="altitude">+0.0 m</span></div>
       <div class="hearts" id="hearts" aria-label="Hearts"></div>
     </section>
 
@@ -26,6 +27,18 @@
       <div class="tide-sub" id="tide-sub">LOW TIDE</div>
       <div class="gauge"><div class="gauge-fill" id="tide-fill"></div><div class="gauge-lines"><i></i><i></i><i></i></div></div>
       <div class="tide-meta"><span id="tide-level">4.6 m</span><span id="tide-timer">42s</span></div>
+    </section>
+
+    <section class="panel next-tide" aria-label="Next tide">
+      <span class="nt-label" id="next-label">NEXT HIGH TIDE</span>
+      <span class="nt-track"><i id="next-fill"></i></span>
+      <span class="nt-time" id="next-in">42s</span>
+    </section>
+
+    <section class="panel beacon" aria-label="Beacon progress">
+      <div class="beacon-head"><span>BEACON</span><span id="beacon-count">0/10</span></div>
+      <div class="pips" id="beacon-pips"></div>
+      <div class="beacon-note">Place your ten lighthouse blocks</div>
     </section>
 
     <div id="crosshair"></div>
@@ -43,12 +56,26 @@
       <p class="tagline">Mine the seabed at low tide. Build above the rising sea.</p>
       <p class="blurb">Every 96 seconds the ocean breathes: the water drops six blocks, then floods back over the beach.<br>
       Dig eight pearls from the exposed seabed, then raise a lighthouse ten blocks clear of the highest tide and light it.</p>
+      <div class="features">
+        <div class="feature"><span class="fnum">01</span><h3>THE TIDE</h3><p>The sea falls for 42 seconds, holds, then floods the beach again. The clock is the water.</p></div>
+        <div class="feature"><span class="fnum">02</span><h3>MINE THE PEARLS</h3><p>Eight pearls sit on the drained reef ring. Dig them all before the tide turns and cuts you off.</p></div>
+        <div class="feature"><span class="fnum">03</span><h3>LIGHT THE BEACON</h3><p>Raise ten blocks above the high-water line, climb to the top and press E to light the lighthouse.</p></div>
+      </div>
+      <div class="legend">
+        <span class="chip"><i style="background:#e8d09a"></i>SAND</span>
+        <span class="chip"><i style="background:#7d8b93"></i>STONE</span>
+        <span class="chip"><i style="background:#b47b46"></i>WOOD</span>
+        <span class="chip"><i style="background:#53a06a"></i>LEAF</span>
+        <span class="chip"><i style="background:#e6707f"></i>CORAL</span>
+        <span class="chip"><i style="background:#bfe9ef"></i>GLASS</span>
+        <span class="chip"><i style="background:#f8fbff"></i>PEARL</span>
+      </div>
       <div class="controls">
         <span><b>WASD</b> walk</span><span><b>Space</b> jump</span><span><b>Mouse</b> look</span>
         <span><b>LMB</b> mine</span><span><b>RMB</b> build</span><span><b>1&ndash;6</b> blocks</span>
         <span><b>E</b> light beacon</span><span><b>M</b> mute</span><span><b>R</b> restart</span>
       </div>
-      <button id="start-btn">START</button>
+      <button id="start-btn">START THE TIDE</button>
       <div class="best">BEST SCORE <span id="best-score">0</span></div>
     </div>
   </section>

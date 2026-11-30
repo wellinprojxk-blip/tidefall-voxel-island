@@ -29,21 +29,26 @@ export class Tide {
     const fallEnd = highEnd + SEA.fall;
     if (t < riseEnd) {
       this.phase = 'rising';
+      this.duration = SEA.rise;
       this.level = SEA.low + (SEA.high - SEA.low) * easeInto(t / SEA.rise);
       this.secondsToChange = SEA.rise - t;
     } else if (t < highEnd) {
       this.phase = 'high';
+      this.duration = SEA.holdHigh;
       this.level = SEA.high;
       this.secondsToChange = highEnd - t;
     } else if (t < fallEnd) {
       this.phase = 'falling';
+      this.duration = SEA.fall;
       this.level = SEA.high - (SEA.high - SEA.low) * easeInto((t - highEnd) / SEA.fall);
       this.secondsToChange = fallEnd - t;
     } else {
       this.phase = 'low';
+      this.duration = SEA.holdLow;
       this.level = SEA.low;
       this.secondsToChange = CYCLE - t;
     }
+    this.nextPhase = this.phase === 'rising' ? 'high' : this.phase === 'high' ? 'falling' : this.phase === 'falling' ? 'low' : 'rising';
     this.fill = (this.level - SEA.low) / (SEA.high - SEA.low);
     this.incoming = this.phase === 'rising';
     this.outgoing = this.phase === 'falling';

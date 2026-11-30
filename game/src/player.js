@@ -23,7 +23,7 @@ export class Player {
     this.pos = world.spawn ? { ...world.spawn } : { x: WORLD.x / 2, y: 22, z: WORLD.z / 2 };
     this.vel = { x: 0, y: 0, z: 0 };
     this.yaw = Math.PI;
-    this.pitch = -0.12;
+    this.pitch = -0.22;
     this.onGround = false;
     this.headUnder = false;
     this.feetWet = false;
